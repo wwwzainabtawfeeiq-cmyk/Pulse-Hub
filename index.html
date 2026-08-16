@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="nav-left">
+      <button id="backBtn" class="back-btn hidden" data-ar="رجوع" data-en="Back">رجوع</button>
+      <div class="brand-logo">Pulse <span>Hub</span></div>
+    </div>
+    <button id="langToggleBtn" class="lang-btn">English</button>
+  </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker" id="tickerText">تحديثات حية: التفاعل ممتاز اليوم • أعلى مستخدم نشط: Kurtis • 50 تعليق جديد</div>
+  </div>
+
+  <section id="heroHeader" class="hero-section">
+    <div class="hero-content">
+      <span class="hero-badge" data-ar="منصة التفاعل" data-en="Analytics Platform">منصة التفاعل</span>
+      <h1 data-ar="مرحباً بك في لوحة التحليلات" data-en="Welcome to Analytics Dashboard">مرحباً بك في لوحة التحليلات</h1>
+      <p data-ar="استعرض أداء المستخدمين وتفاعلاتهم مع التقييم الذكي بأسلوب عصري." data-en="Explore user performance and interactions with smart metrics.">استعرض أداء المستخدمين وتفاعلاتهم مع التقييم الذكي بأسلوب عصري.</p>
+      <button id="startExploreBtn" class="hero-cta-btn" data-ar="استكشف Dashboard" data-en="Explore Dashboard">استكشف Dashboard</button>
+    </div>
+  </section>
+
+  <main id="dashboardCore" class="main-container hidden">
+    <section id="statsSection" class="stats-overview hidden">
+      <div class="stat-card">
+        <div class="stat-info"><span data-ar="المستخدمين" data-en="Users">المستخدمين</span><h3 id="totalUsers">0</h3></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><span data-ar="المنشورات" data-en="Posts">المنشورات</span><h3 id="totalPosts">0</h3></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info"><span data-ar="التعليقات" data-en="Comments">التعليقات</span><h3 id="totalComments">0</h3></div>
+      </div>
+      <div class="stat-card highlight">
+        <div class="stat-info"><span data-ar="الأكثر نشاطاً" data-en="Most Active">الأكثر نشاطاً</span><h3 id="mostActiveUser">-</h3></div>
+      </div>
+    </section>
+
+    <section class="toolbar-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="بحث بالاسم أو البريد..." data-ar-holder="بحث بالاسم أو البريد..." data-en-holder="Search by name or email...">
+      </div>
+      <div class="filter-box">
+        <select id="sortSelect">
+          <option value="name-asc" data-ar="الاسم (أ - ي)" data-en="Name (A-Z)">الاسم (أ - ي)</option>
+          <option value="posts-desc" data-ar="الأكثر نشراً" data-en="Most Posts">الأكثر نشراً</option>
+          <option value="comments-desc" data-ar="الأكثر تعليقاً" data-en="Most Comments">الأكثر تعليقاً</option>
+          <option value="fav-only" data-ar="المفضلة فقط" data-en="Favorites Only">المفضلة فقط</option>
+        </select>
+      </div>
+      <button id="refreshBtn" class="action-btn" data-ar="تحديث" data-en="Refresh">تحديث</button>
+    </section>
+
+    <div id="loading" class="status-box"><div class="spinner"></div></div>
+    <div id="errorMessage" class="status-box error-box hidden" data-ar="حدث خطأ أثناء تحميل البيانات." data-en="Error loading data.">حدث خطأ أثناء تحميل البيانات.</div>
+    <div id="usersContainer" class="cards-layout"></div>
+  </main>
+
+  <div id="detailsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="close-modal-btn">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
